@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a1456">
+<title>Generador de invitaciones · XV de Candela</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap">
+<style>
+:root{--g1:#fbe6b0;--g2:#e8b455;--tx:#f6ead6;--dk:rgba(34,14,78,.78);--wa:#1f9d55;--fb:'Cormorant Garamond',Georgia,serif;--fs:'Great Vibes','Brush Script MT',cursive}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fb);font-size:19px;color:var(--tx);min-height:100vh;padding:22px 14px 90px;background:radial-gradient(ellipse at 50% 0,#6a3fb0 0,#3a1d7a 45%,#241048 100%) fixed}
+.w{max-width:640px;margin:0 auto}
+h1{font:400 3.1rem/1.1 var(--fs);margin:6px 0 4px;text-align:center;color:var(--g1);text-shadow:0 2px 10px rgba(20,5,60,.7)}
+.s{margin:0 0 18px;text-align:center;font-size:1.1rem;line-height:1.4;color:#eadcf7}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--dk);border:1px solid rgba(232,180,85,.55);border-radius:14px;padding:10px 14px;margin-bottom:16px;font-size:1rem}
+.bar b{color:var(--g1)}
+.link{background:none;border:0;color:var(--g2);text-decoration:underline;font:inherit;cursor:pointer;padding:4px}
+.r,.box{background:var(--dk);border:1.5px solid rgba(232,180,85,.7);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(10,0,40,.45)}
+.top{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(#f7d57a,#c98a35);color:#2a1250;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+input.nm,input.ad,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(232,180,85,.6);font:500 1.05rem var(--fb);color:#fff;background:rgba(255,255,255,.1)}
+input.nm{flex:1;min-width:0}
+input::placeholder,textarea::placeholder{color:rgba(246,234,214,.5)}
+input:focus,textarea:focus{outline:0;border-color:var(--g1);box-shadow:0 0 0 3px rgba(232,180,85,.3)}
+.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(232,180,85,.5);background:rgba(255,255,255,.08);color:var(--g1);font-size:16px;cursor:pointer}
+.mid{display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}
+.lbl{font-weight:700;font-size:.95rem;letter-spacing:.05em;color:var(--g2);text-transform:uppercase}
+.st{display:flex;align-items:center;border:1.5px solid rgba(232,180,85,.7);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}
+.st button{width:44px;height:42px;border:0;background:rgba(232,180,85,.2);color:var(--g1);font-size:22px;font-weight:700;cursor:pointer}
+.st b{min-width:46px;text-align:center;font-size:1.3rem}
+.cap2{font-size:1rem;font-style:italic;color:#eadcf7}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{border:1.5px solid var(--g2);border-radius:14px;padding:13px 8px;font:700 1rem var(--fb);cursor:pointer;background:linear-gradient(180deg,#9a6be0,#5b2fa6);color:var(--g1);box-shadow:0 6px 16px rgba(20,0,60,.5)}
+.b.w{background:linear-gradient(180deg,#27b068,#1a8a4b);color:#fff;border-color:#7be0a8}
+.b.off{opacity:.45}
+.add{width:100%;padding:16px;border-radius:16px;border:2px dashed rgba(232,180,85,.7);background:transparent;color:var(--g1);font:700 1.1rem var(--fb);cursor:pointer;margin-bottom:14px}
+.hint{font-size:.95rem;color:#eadcf7;margin:6px 0 10px}
+textarea{min-height:120px;resize:vertical}
+.sec{display:flex;gap:10px;flex-wrap:wrap}
+.sec button{flex:1;min-width:150px;padding:13px;border-radius:12px;border:1px solid rgba(232,180,85,.5);background:var(--dk);color:var(--tx);font:700 1rem var(--fb);cursor:pointer}
+.sec .dg{color:#ffb4a0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--g1);color:#2a1250;padding:12px 22px;border-radius:999px;font-weight:700;transition:.3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Invitaciones de Candela</h1>
+  <p class="s">Escribí el nombre de cada invitado, elegí cuántas personas incluye y mandale su link. <b>Se crea solo.</b></p>
+
+  <div class="bar">
+    <span><b id="cI">0</b> invitados · <b id="cP">0</b> personas</span>
+    <span>Dirección: <span id="baseTxt"></span> <button class="link" id="chg" type="button">cambiar</button></span>
+  </div>
+  <div class="box" id="baseBox" hidden>
+    <label for="base">Dirección donde está publicada la invitación</label>
+    <input class="ad" id="base" type="url" placeholder="https://xv-candela.vercel.app" style="margin-top:8px">
+    <div style="display:flex;gap:10px;margin-top:10px"><button class="b" id="saveBase" type="button" style="flex:1">Guardar</button><button class="b" id="resetBase" type="button" style="flex:1">Volver a la original</button></div>
+  </div>
+
+  <div id="list"></div>
+  <button class="add" id="add" type="button">＋ Agregar invitado</button>
+
+  <div class="box" id="pasteBox" hidden>
+    <b>Pegar una lista</b>
+    <p class="hint">Un invitado por línea: nombre, coma, cantidad. Si no ponés cantidad, se toma 1.</p>
+    <textarea id="lista" placeholder="Familia Pérez, 4&#10;Juan y María, 2&#10;Lucía, 1"></textarea>
+    <button class="b" id="addList" type="button" style="width:100%;margin-top:10px">Agregar estos invitados</button>
+  </div>
+
+  <div class="sec">
+    <button id="paste" type="button">📋 Pegar una lista</button>
+    <button id="all" type="button">🔗 Copiar todos los links</button>
+    <button id="clear" class="dg" type="button">🗑 Borrar todo</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+(function(){
+  var PREVIEW='https://claude.ai/artifact/Hz4mvRbMuo5XuMBWtXpkZh';
+  var $=function(s){return document.querySelector(s)};
+  // Si el generador está publicado junto a la invitación, usa su misma dirección automáticamente
+  function autoBase(){var l=location;
+    if((l.protocol==='http:'||l.protocol==='https:')&&!/claude|anthropic/i.test(l.hostname))
+      return (l.origin+l.pathname).replace(/\/generador(\.html)?\/?$/i,'').replace(/\/+$/,'');
+    return PREVIEW}
+  var DEFAULT_BASE=autoBase();
+  var items=[],base=DEFAULT_BASE;
+  try{items=JSON.parse(localStorage.getItem('xv_inv')||'[]');base=localStorage.getItem('xv_base')||DEFAULT_BASE}catch(e){}
+  if(!items.length)items=[{name:'',n:1}];
+  function save(){try{localStorage.setItem('xv_inv',JSON.stringify(items))}catch(e){}}
+  function b64(name,n){return btoa(unescape(encodeURIComponent(name+'|'+n))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function hex(name,n){return Array.prototype.map.call(new TextEncoder().encode(name+'|'+n),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
+  function link(it){var nm=it.name.trim();if(!nm)return'';var b=base.replace(/\/+$/,'');
+    return /claude\.ai\/artifact/.test(b)?b+'#'+hex(nm,it.n):b+'/?i='+b64(nm,it.n)}
+  function pers(n){return n===1?'1 persona':n+' personas'}
+  function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1800)}
+  function copy(t,msg){
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg||'¡Link copiado!')}catch(e){prompt('Copiá el link:',t)}a.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||'¡Link copiado!')},fb)}else fb()}
+  function stats(){var p=0,c=0;items.forEach(function(i){if(i.name.trim()){c++;p+=i.n}});$('#cI').textContent=c;$('#cP').textContent=p;$('#baseTxt').textContent=base.replace(/^https?:\/\//,'')}
+  function render(){
+    var L=$('#list');L.innerHTML='';
+    items.forEach(function(it,i){
+      var d=document.createElement('div');d.className='r';
+      d.innerHTML='<div class="top"><span class="num"></span><input class="nm" placeholder="Nombre (Ej: Familia Pérez, Juan y María, Lucía)" autocomplete="off"><button class="x" data-a="x" title="Quitar" type="button">✕</button></div>'+
+      '<div class="mid"><span class="lbl">Personas</span><div class="st"><button data-a="m" type="button" aria-label="Menos">−</button><b></b><button data-a="p" type="button" aria-label="Más">+</button></div><span class="cap2"></span></div>'+
+      '<div class="acts"><button class="b" data-a="c" type="button">Copiar link</button><button class="b w" data-a="w" type="button">Enviar por WhatsApp</button></div>';
+      d.querySelector('.num').textContent=i+1;
+      var inp=d.querySelector('.nm');inp.value=it.name;
+      function upd(){d.querySelector('.st b').textContent=it.n;d.querySelector('.cap2').textContent='Válida para '+pers(it.n);
+        var ok=!!it.name.trim();d.querySelectorAll('.acts .b').forEach(function(b){b.classList.toggle('off',!ok)});stats();save()}
+      inp.addEventListener('input',function(){it.name=inp.value;upd()});
+      d.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;
+        if(a==='x'){items.splice(i,1);if(!items.length)items.push({name:'',n:1});save();render();return}
+        if(a==='m'){it.n=Math.max(1,it.n-1);upd();return}
+        if(a==='p'){it.n=Math.min(99,it.n+1);upd();return}
+        var u=link(it);if(!u){inp.focus();toast('Escribí primero el nombre');return}
+        if(a==='c')copy(u);
+        if(a==='w')window.open('https://wa.me/?text='+encodeURIComponent('¡Hola! Te invito a mis XV años 🏮✨ Acá está tu invitación personal: '+u),'_blank','noopener')});
+      L.appendChild(d);upd()});
+    stats()}
+  $('#add').addEventListener('click',function(){items.push({name:'',n:1});save();render();var r=document.querySelectorAll('.r .nm');r[r.length-1].focus()});
+  $('#paste').addEventListener('click',function(){var b=$('#pasteBox');b.hidden=!b.hidden;if(!b.hidden)$('#lista').focus()});
+  $('#addList').addEventListener('click',function(){
+    var add=[];$('#lista').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var k=l.lastIndexOf(','),nm=l,n=1;
+      if(k>=0){var m=parseInt(l.slice(k+1),10);if(m>0){nm=l.slice(0,k);n=m}}add.push({name:nm.trim(),n:Math.min(99,n)})});
+    if(!add.length){toast('Pegá al menos un invitado');return}
+    if(items.length===1&&!items[0].name.trim())items=[];
+    items=items.concat(add);$('#lista').value='';$('#pasteBox').hidden=true;save();render();toast(add.length+' invitados agregados')});
+  $('#all').addEventListener('click',function(){var t=items.filter(function(i){return i.name.trim()}).map(function(i){return i.name.trim()+' ('+pers(i.n)+'): '+link(i)}).join('\n');
+    if(!t){toast('Todavía no hay invitados');return}copy(t,'¡Todos los links copiados!')});
+  $('#clear').addEventListener('click',function(){if(confirm('¿Borrar todos los invitados de esta lista?')){items=[{name:'',n:1}];save();render()}});
+  $('#chg').addEventListener('click',function(){var b=$('#baseBox');b.hidden=!b.hidden;$('#base').value=base});
+  $('#saveBase').addEventListener('click',function(){var v=$('#base').value.trim().replace(/\/+$/,'');if(!/^https?:\/\/.+/.test(v)){toast('Escribí la dirección completa, con https://');return}
+    base=v;try{localStorage.setItem('xv_base',v)}catch(e){}$('#baseBox').hidden=true;render();toast('Dirección guardada')});
+  $('#resetBase').addEventListener('click',function(){base=DEFAULT_BASE;try{localStorage.removeItem('xv_base')}catch(e){}$('#base').value=base;$('#baseBox').hidden=true;render();toast('Dirección original restaurada')});
+  render();
+})();
+</script>
+</body>
+</html>
