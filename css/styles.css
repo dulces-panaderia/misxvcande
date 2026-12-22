@@ -10,7 +10,7 @@ svg{width:1em;height:1em}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,75,.22) 0%,rgba(30,10,75,.05) 22%,rgba(30,10,75,.55) 55%,rgba(26,8,66,.78) 100%)}
 @media(min-width:760px){body{background:#1c0b44}.bg{left:50%;right:auto;width:calc(100vh*736/1308);transform:translateX(-50%);box-shadow:0 0 90px rgba(0,0,0,.6)}}
 #amb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.wrap{width:min(100%,480px);margin:0 auto;padding:0 var(--pad) 40px;position:relative}
+.wrap{width:min(100%,480px);margin:0 auto;padding:0 var(--pad);position:relative}
 /* linternas */
 .ln{position:absolute;width:var(--s,34px);height:calc(var(--s,34px)*1.28);border-radius:22% 22% 32% 32%/12% 12% 38% 38%;background:linear-gradient(#ffe6a6,#ffb74d 65%,#f08a2c);box-shadow:0 0 calc(var(--s,34px)*.8) calc(var(--s,34px)*.22) rgba(255,190,90,.55);opacity:.92}
 .ln::after{content:"";position:absolute;left:30%;right:30%;bottom:8%;height:30%;border-radius:50%;background:#fffbe6;filter:blur(3px)}
@@ -96,11 +96,10 @@ form label{display:block;text-align:left;font:700 .58rem var(--f-t);letter-spaci
 input{width:100%;margin-top:8px;padding:1rem;border:1.5px solid rgba(232,180,85,.55);border-radius:14px;background:rgba(255,255,255,.1);font:500 1.05rem var(--f-b);color:#fff}
 input::placeholder{color:rgba(246,234,214,.55)}
 input:focus{outline:0;border-color:var(--g1);box-shadow:0 0 0 3px rgba(232,180,85,.35)}
-.foot{padding:3rem 0 1rem}
+.foot{position:relative;margin-top:3.5rem;padding:3rem 0 5rem;background:#2a1456;box-shadow:0 0 0 100vmax #2a1456;clip-path:inset(-80px -100vmax 0 -100vmax)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-80px;height:80px;background:linear-gradient(rgba(42,20,86,0),#2a1456);pointer-events:none}
 .foot .cap{color:var(--g1)}
 .foot .name{font-size:clamp(3.6rem,17vw,4.8rem)}
-.credit{display:block;margin-top:2.2rem;font:700 .5rem var(--f-t);letter-spacing:.3em;text-transform:uppercase;color:var(--g2);text-decoration:none}
-.credit b{display:block;margin-top:4px;font-size:.62rem;color:var(--g1)}
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
 #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#2a1250;border:1px solid var(--g2);color:var(--g1);padding:.7rem 1.4rem;border-radius:99px;font-size:.95rem;opacity:0;pointer-events:none;transition:.4s;z-index:300}
@@ -111,8 +110,17 @@ input:focus{outline:0;border-color:var(--g1);box-shadow:0 0 0 3px rgba(232,180,8
 .pass{margin:0 0 1.1rem;padding:1rem .8rem;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(232,180,85,.55)}
 .pass .gname{font:400 2.7rem/1.25 var(--f-s);padding:.05em .1em .15em;margin:.2rem 0;word-break:break-word;background:linear-gradient(#fff1c7,#e8b455);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 4px rgba(20,5,60,.7))}
 .pass .gcount{font:700 .62rem var(--f-t);letter-spacing:.2em;text-transform:uppercase;color:var(--g1)}
-.foot .name{font-size:clamp(2.7rem,12.5vw,3.5rem);line-height:1.15}
-.foot .orn{margin:4.2rem auto 2.2rem}
+.foot .name{font-size:clamp(3rem,14vw,4rem);line-height:1.15;margin:.2rem 0 1.8rem}
+.foot .crown{width:84px;height:42px;color:var(--g2);filter:drop-shadow(0 2px 5px rgba(20,5,60,.8))}
+.foot .thx{max-width:92%;margin:0 auto 1.4rem;text-shadow:0 2px 8px rgba(20,5,60,.9)}
+.foot .script.big{display:block;text-shadow:0 2px 12px rgba(20,5,60,.9)}
+.foot .orn{margin:2.2rem auto 1.4rem}
+.foot .cap{text-shadow:0 2px 8px rgba(20,5,60,.9)}
+.foot .cap.sm{font-size:.52rem;margin-top:1.4rem;color:var(--g2)}
+.hr{border:0;height:1px;margin:2.4rem auto 0;width:86%;background:linear-gradient(90deg,transparent,rgba(232,180,85,.7),transparent)}
+.btn.credit{width:auto;margin-top:.9rem;font-family:var(--f-t);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.85rem 2rem;border-radius:16px}
+.btn.credit svg{width:19px;height:19px}
+.btn.credit b{font-weight:700}
 /* ===== SOBRE: ANIMACIÓN ===== */
 #splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(rgba(28,10,75,.62),rgba(40,16,95,.42) 60%,rgba(28,10,75,.55)),var(--bgimg) center/cover no-repeat;transition:opacity 1.6s ease,visibility 1.6s}
 #splash.out{opacity:0;visibility:hidden}

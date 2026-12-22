@@ -2,6 +2,8 @@
 
 Sitio estático (HTML + CSS + JS), sin build ni dependencias.
 
+Link de la invitación: https://misxvcande.vercel.app
+
 ## Subir a Git
 ```bash
 git init
@@ -22,7 +24,7 @@ git push -u origin main
 - `limite`: fecha límite para confirmar asistencia.
 
 ## Invitaciones personales
-Abrí `https://TU-SITIO.vercel.app/generador` → escribí cada invitado y la cantidad de personas → copiá el link o enviá por WhatsApp.
+Abrí `https://misxvcande.vercel.app/generador` → escribí cada invitado y la cantidad de personas → copiá el link o enviá por WhatsApp.
 Cada link muestra "Para [nombre]" en el sobre, el pase en "Confirmar asistencia" y arma el mensaje de WhatsApp con nombre y cantidad.
 
 ## Estructura
