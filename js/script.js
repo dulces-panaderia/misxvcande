@@ -14,7 +14,7 @@ var CONFIG={
   dress:'Elegante',
   colores:[['Lila','#b79be0'],['Dorado','#e9a93a']],
   dressNota:'Se reservan el lila y el dorado para la quinceañera.',
-  alias:'cande.banda',
+  alias:'cande.banda.',
   titular:'Candela Banda',
   whatsapp:'5493863444010',    // número que recibe las confirmaciones
   driveUrl:'https://photos.app.goo.gl/wmJgAKkg8iyDHXpA8',                 // link de la carpeta de Drive para subir fotos
