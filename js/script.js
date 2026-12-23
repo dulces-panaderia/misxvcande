@@ -7,7 +7,7 @@ var CONFIG={
   evento:'Mis XV Años',
   fecha:'2027-01-16',          // AAAA-MM-DD
   hora:'22:00',                // HH:MM (hora Argentina)
-  limite:'2 de Enero',         // fecha límite para confirmar
+  limite:'7 de Enero',         // fecha límite para confirmar
   lugar:'Salón Rancho Toloza',
   direccion:'',          // ej: 'Villa Quinteros, Tucumán'
   mapsUrl:'https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n%20Rancho%20Toloza',
